@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Brand tokens (RGB triplets so Tailwind opacity utilities work). Edit here to re-theme. */
+:root {
+  --c-ink: 16 16 16; /* #101010 */
+  --c-gold: 200 164 93; /* #C8A45D */
+  --c-graphite: 36 36 36; /* #242424 */
+  --c-cream: 244 241 234; /* #F4F1EA */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-ink font-sans text-cream/80 antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-cream;
+  }
+  ::selection {
+    background: rgb(var(--c-gold) / 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-gold));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-display text-xs font-semibold uppercase tracking-[0.28em] text-gold;
+  }
+  .gold-rule {
+    @apply h-px w-16 bg-gold/70;
+  }
+  .field {
+    @apply w-full rounded-sm border border-white/10 bg-graphite/60 px-4 py-3 text-sm text-cream placeholder:text-cream/30 transition-colors focus:border-gold focus:outline-none;
+  }
+  .field[aria-invalid='true'] {
+    @apply border-red-400/70;
+  }
+}
+
+/* Entrance animation (toggled by IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+.hero-zoom {
+  animation: hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
